@@ -44,6 +44,7 @@ set(SOURCES
 include_directories(${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/include/ )
 
 add_library(${NEQUICK_LIB_NAME} ${SOURCES})
+set_property(TARGET ${NEQUICK_LIB_NAME} PROPERTY POSITION_INDEPENDENT_CODE ON)
 target_include_directories(${NEQUICK_LIB_NAME} PUBLIC include)
 install(TARGETS ${NEQUICK_LIB_NAME} DESTINATION lib)
 install(FILES include/NeQuickG_JRC.h DESTINATION include)

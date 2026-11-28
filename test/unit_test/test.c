@@ -26,15 +26,21 @@
 
 int main(int argc, char* argv[]){
 
-  const char* const pModip_file = argv[1];
-  const char* const pCCIR_folder = argv[2];
+  const char* pModip_file = "";
+  const char* pCCIR_folder = "";
 
-  (void)pModip_file;
-  (void)pCCIR_folder;
-
+#ifndef FTR_MODIP_CCIR_AS_CONSTANTS
   if (argc != 3) {
+    fprintf(stderr, "usage: %s <modip_file> <CCIR_folder>\n", argv[0]);
     return 2;
   }
+  pModip_file = argv[1];
+  pCCIR_folder = argv[2];
+#else
+  /* MODIP grid and CCIR data are compiled in: no arguments required. */
+  (void)argc;
+  (void)argv;
+#endif
 
   bool ret = true;
 
